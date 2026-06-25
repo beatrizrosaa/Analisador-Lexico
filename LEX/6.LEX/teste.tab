@@ -1,0 +1,23 @@
+----------------------------------------------------------------------
+  Tabela de Simbolos — BobEnzo2026-1            EQ04
+  Arquivo: teste.261
+----------------------------------------------------------------------
+     #  Lexema                Classe        Linha  Coluna
+----------------------------------------------------------------------
+     1  teste                 variable          3       9
+     2  valor1                variable          6      23
+     3  valor2                variable          7      23
+     4  ativo                 variable          8      23
+     5  exemplo               variable         12      24
+     6  var1                  variable         13       9
+     7  var1                  variable         19      16
+     8  var2                  variable         14       9
+     9  var3                  variable         15       9
+    10  var4                  variable         16       9
+    11  var5                  variable         17       9
+    12  var6                  variable         18       9
+----------------------------------------------------------------------
+  Total de identificadores distintos : 11
+  Total de ocorrencias registradas   : 12
+  Palavras reservadas da linguagem   : 26
+----------------------------------------------------------------------

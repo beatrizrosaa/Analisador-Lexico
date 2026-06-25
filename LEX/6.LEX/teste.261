@@ -1,0 +1,22 @@
+// Exemplos de erros lexicos
+
+program teste
+
+declarations
+    varType integer : valor1 ;
+    varType real    : valor2 ;
+    varType boolean : ativo ;
+endDeclaracions
+
+functions
+    funcType integer : exemplo() {
+        var1 := 10 ;
+        var2 := 3.14.5 ;
+        var3 := "texto ;
+        var4 := 'a ;
+        var5 := 12e ;
+        var6 := @ ;
+        return var1
+    } endFunction
+endFunctions
+endProgram
