@@ -44,8 +44,6 @@
      15      14  B12                   :=
      16       9  C01                   VAR4
      16      14  B12                   :=
-     16      18  C01                   A
-     16      20  B01                   ;
      17       9  C01                   VAR5
      17      14  B12                   :=
      17      17  C02                   12
@@ -54,19 +52,19 @@
      18       9  C01                   VAR6
      18      14  B12                   :=
      18      19  B01                   ;
-     19       9  A07                   RETURN
+     19       9  A05                   RETURN
      19      16  C01                   VAR1
      20       5  B11                   }
      20       7  A06                   ENDFUNCTION
      21       1  A08                   ENDFUNCTIONS
      22       1  A04                   ENDPROGRAM
 ----------------------------------------------------------------------
-  ERROS LEXICOS (4):
-    Erro na linha 14: Caractere inválido '.' desconsiderado.
-    Erro na linha 15: Cadeia de caracteres constante (String) nao fechada.
-    Erro na linha 16: Caractere inválido ''' desconsiderado.
-    Erro na linha 18: Caractere inválido '@' desconsiderado.
+  ERROS / AVISOS LEXICOS (4):
+    Erro na linha 14: caractere invalido '.' desconsiderado.
+    Erro na linha 15: cadeia de caracteres (String) nao fechada.
+    Erro na linha 16: constante de caractere (Char) nao fechada.
+    Erro na linha 18: caractere invalido '@' desconsiderado.
 ----------------------------------------------------------------------
-  Total de tokens reconhecidos : 56
+  Total de tokens reconhecidos : 54
   Total de erros lexicos       : 4
 ----------------------------------------------------------------------
