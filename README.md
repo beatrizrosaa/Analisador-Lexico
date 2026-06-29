@@ -41,7 +41,7 @@ symtable.py  tabela de simbolos
 - Demais identificadores sao `C01`.
 - Declaracoes `VARTYPE tipo : x, y` inferem `TipoSimb` quando possivel.
 - Declaracoes `VARTYPE tipo [] : v[10]` inferem tipo de vetor quando possivel.
-- A tabela registra simbolos `C01` a `C07`, com chave por `(codigo, lexema)`.
+- A tabela registra identificadores `C01`, `C02` e `C03`, com chave por `(codigo, lexema)`.
 
 ## Codigos principais
 
@@ -141,17 +141,102 @@ Esperado: string como `C04`; char como `C05`.
 
 ## Formato dos relatorios
 
-`.LEX` lista os tokens na ordem encontrada:
+Os arquivos `.LEX` e `.TAB` seguem o formato de relatorio exigido para a entrega.
+Ambos iniciam com o cabecalho da equipe, a lista de componentes, o titulo do
+relatorio e o nome do texto fonte analisado.
+
+Cabecalho comum:
+
+```text
+Codigo da Equipe: EQ04
+
+Componentes:
+Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377
+Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992
+Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
+Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
+```
+
+### Relatorio `.LEX`
+
+O `.LEX` registra todos os atomos reconhecidos, na mesma ordem em que aparecem
+no arquivo `.261`.
+
+Estrutura:
+
+```text
+Codigo da Equipe: EQ04
+
+Componentes:
+<nome>; <email>; <telefone>
+
+RELATORIO DA ANALISE LEXICA.
+Texto fonte analisado: <arquivo-fonte>.261
+
+Lexeme: <lexema>, Codigo: <codigo>, indiceTabSimb: <indice-ou->, Linha: <linha>.
+...
+
+Total de tokens reconhecidos : <quantidade>
+Total de erros lexicos       : <quantidade>
+----------------------------------------------------------------
+```
+
+Exemplo de linhas de token:
 
 ```text
 Lexeme: VAR1, Codigo: C01, indiceTabSimb: 1, Linha: 1.
 Lexeme: ;, Codigo: B01, indiceTabSimb: -, Linha: 4.
 ```
 
-`.TAB` lista a situacao final da tabela:
+Quando houver erros ou avisos lexicos, eles sao listados antes dos totais:
+
+```text
+----------------------------------------------------------------
+  ERROS / AVISOS LEXICOS (<quantidade>):
+    Erro na linha <linha>: <descricao>.
+----------------------------------------------------------------
+```
+
+### Relatorio `.TAB`
+
+O `.TAB` registra a situacao final da tabela de simbolos. Sao inseridos os
+identificadores `C01`, `C02` e `C03`; constantes, palavras reservadas e simbolos
+reservados aparecem no `.LEX` com `indiceTabSimb: -`.
+
+Estrutura:
+
+```text
+Codigo da Equipe: EQ04
+
+Componentes:
+<nome>; <email>; <telefone>
+
+RELATORIO DA TABELA DE SIMBOLOS.
+Texto fonte analisado: <arquivo-fonte>.261
+
+Entrada: <indice>, Codigo: <codigo>, Lexeme: <lexema>,
+QtdCharsAntesTrunc: <quantidade>, QtdCharDepoisTrunc: <quantidade>,
+TipoSimb: <tipo-ou->, Linhas: (<linhas>).
+----------------------------------------------------------------
+
+Total de identificadores distintos : <quantidade>
+Total de ocorrencias registradas   : <quantidade>
+Palavras reservadas da linguagem   : 48
+----------------------------------------------------------------
+```
+
+Exemplo de entrada na tabela:
 
 ```text
 Entrada: 1, Codigo: C01, Lexeme: VAR1,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (1, 2, 3).
 ```
+
+Observacoes:
+
+- `Entrada` e o indice do simbolo na tabela.
+- `QtdCharsAntesTrunc` e o tamanho original do atomo reconhecido.
+- `QtdCharDepoisTrunc` e o tamanho depois do limite de 30 caracteres.
+- `TipoSimb` usa `-` quando o tipo nao foi inferido.
+- `Linhas` guarda ate cinco linhas de ocorrencia do mesmo simbolo.
