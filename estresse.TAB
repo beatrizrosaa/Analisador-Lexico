@@ -7,7 +7,7 @@ Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
 Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
 
 RELATORIO DA TABELA DE SIMBOLOS.
-Texto fonte analisado: .\estresse.261
+Texto fonte analisado: estresse.261
 
 Entrada: 1, Codigo: C01, Lexeme: VAR_CONTADOR,
 QtdCharsAntesTrunc: 12, QtdCharDepoisTrunc: 12,

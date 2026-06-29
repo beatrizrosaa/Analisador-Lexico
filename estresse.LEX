@@ -7,7 +7,7 @@ Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
 Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
 
 RELATORIO DA ANALISE LEXICA.
-Texto fonte analisado: .\estresse.261
+Texto fonte analisado: estresse.261
 
 Lexeme: VAR_CONTADOR, Codigo: C01, indiceTabSimb: 1, Linha: 6.
 Lexeme: :=, Codigo: B12, indiceTabSimb: -, Linha: 6.
