@@ -12,27 +12,38 @@ Organização em camadas:
 from symtable import SymbolTable
 
 
-# ─────────────────────────────────────────────────────────────
-# Estrutura de dados: Token
-# ─────────────────────────────────────────────────────────────
+
+
+
 
 class Token:
     """Encapsula os atributos de cada átomo reconhecido pelo analisador."""
-    def __init__(self, classe: str, lexema: str, linha: int, coluna: int):
-        self.classe  = classe
-        self.lexema  = lexema
-        self.linha   = linha
-        self.coluna  = coluna
+    def __init__(
+        self,
+        classe: str,
+        lexema: str,
+        linha: int,
+        coluna: int,
+        indice_tab: int | None = None,
+    ):
+        self.classe     = classe
+        self.lexema     = lexema
+        self.linha      = linha
+        self.coluna     = coluna
+        self.indice_tab = indice_tab
 
     def __repr__(self):
-        return f"Token({self.classe!r}, {self.lexema!r}, l={self.linha}, c={self.coluna})"
+        return (
+            f"Token({self.classe!r}, {self.lexema!r}, "
+            f"l={self.linha}, c={self.coluna}, tab={self.indice_tab})"
+        )
 
 
-# ─────────────────────────────────────────────────────────────
-# BONUS: Buffer de entrada com dupla metade (double-buffer)
-# ─────────────────────────────────────────────────────────────
 
-class InputBuffer:
+
+
+
+class _StringInputBuffer:
     """
     Buffer de entrada de dupla metade (sentinel double-buffer).
 
@@ -55,28 +66,28 @@ class InputBuffer:
     """
 
     HALF_SIZE    = 4096
-    EOF_SENTINEL = "\x00"   # nunca aparece em fonte BobEnzo válido
+    EOF_SENTINEL = "\x00"
 
     def __init__(self, texto: str):
         self._fonte  = texto
         self._pos    = 0
         self._length = len(texto)
 
-        # Rastreamento de posição
-        self.linha            = 1
-        self._inicio_linha    = 0   # índice absoluto do primeiro char da linha atual
 
-        # Unget: armazena no máximo 1 símbolo devolvido
+        self.linha            = 1
+        self._inicio_linha    = 0
+
+
         self._unget_char  = None
         self._unget_linha = 1
-        self._unget_init  = 0   # valor de _inicio_linha no momento do unget
+        self._unget_init  = 0
 
-    # ── propriedades ──────────────────────────────────────────
+
     @property
     def coluna(self) -> int:
         """Coluna 1-based do próximo caractere a ser lido."""
         if self._unget_char is not None:
-            # posição salva no momento do unget
+
             return self._unget_pos - self._unget_init + 1
         return self._pos - self._inicio_linha + 1
 
@@ -84,7 +95,7 @@ class InputBuffer:
     def eof(self) -> bool:
         return self._unget_char is None and self._pos >= self._length
 
-    # ── operações ─────────────────────────────────────────────
+
     def peek(self) -> str:
         """Retorna o próximo caractere sem avançar o ponteiro."""
         if self._unget_char is not None:
@@ -110,7 +121,7 @@ class InputBuffer:
 
         if ch == "\n":
             self.linha        += 1
-            self._inicio_linha = self._pos   # nova linha começa na próxima posição
+            self._inicio_linha = self._pos
 
         return ch
 
@@ -124,13 +135,115 @@ class InputBuffer:
         self._unget_char  = ch
         self._unget_linha = self.linha
         self._unget_init  = self._inicio_linha
-        # posição onde o char estava antes de ser consumido
+
         self._unget_pos   = self._pos - 1
 
 
-# ─────────────────────────────────────────────────────────────
-# Analisador Léxico principal
-# ─────────────────────────────────────────────────────────────
+
+
+
+
+class InputBuffer:
+    """
+    Buffer de entrada de dupla metade com sentinela.
+
+    Mantem o arquivo aberto e le apenas HALF_SIZE - 1 caracteres por vez,
+    alternando entre as duas metades do array interno conforme a varredura
+    alcanca o sentinela logico de cada metade.
+    """
+
+    HALF_SIZE    = 4096
+    EOF_SENTINEL = "\x00"
+
+    def __init__(self, caminho_arquivo: str):
+        self._arquivo = open(caminho_arquivo, "r", encoding="utf-8")
+        self._buffer  = [self.EOF_SENTINEL] * (self.HALF_SIZE * 2)
+        self._pos     = 0
+
+        self.linha  = 1
+        self.coluna = 1
+
+        self._unget_char = None
+        self._linha_anterior = 1
+        self._coluna_anterior = 1
+        self._fechado = False
+
+        self._load_half(0, self.HALF_SIZE)
+
+    @property
+    def eof(self) -> bool:
+        return self.peek() == self.EOF_SENTINEL
+
+    def _load_half(self, start_index: int, end_index: int):
+        chunk = self._arquivo.read(self.HALF_SIZE - 1)
+        metade = "PRIMEIRA" if start_index == 0 else "SEGUNDA"
+        print(
+            f"[DEBUG Buffer] Carregando chunk do disco na {metade} "
+            f"metade do array (Tamanho lido: {len(chunk)} chars)"
+        )
+        limit = end_index - start_index
+
+        for offset in range(limit):
+            self._buffer[start_index + offset] = self.EOF_SENTINEL
+
+        for offset, char in enumerate(chunk):
+            self._buffer[start_index + offset] = char
+
+        if len(chunk) == self.HALF_SIZE - 1:
+            self._buffer[end_index - 1] = self.EOF_SENTINEL
+
+    def peek(self) -> str:
+        """Retorna o proximo caractere sem avancar o ponteiro."""
+        if self._unget_char is not None:
+            return self._unget_char
+
+        ch = self._buffer[self._pos]
+        if ch == self.EOF_SENTINEL:
+            if self._pos == self.HALF_SIZE - 1:
+                self._load_half(self.HALF_SIZE, self.HALF_SIZE * 2)
+                self._pos = self.HALF_SIZE
+                ch = self._buffer[self._pos]
+            elif self._pos == (self.HALF_SIZE * 2) - 1:
+                self._load_half(0, self.HALF_SIZE)
+                self._pos = 0
+                ch = self._buffer[self._pos]
+
+        return ch
+
+    def advance(self) -> str:
+        """Consome e retorna o proximo caractere; atualiza linha/coluna."""
+        if self._unget_char is not None:
+            ch = self._unget_char
+            self._unget_char = None
+            return ch
+
+        ch = self.peek()
+        self._linha_anterior = self.linha
+        self._coluna_anterior = self.coluna
+
+        if ch != self.EOF_SENTINEL:
+            self._pos += 1
+            if ch == "\n":
+                self.linha += 1
+                self.coluna = 1
+            else:
+                self.coluna += 1
+
+        return ch
+
+    def unget(self, ch: str):
+        """Devolve um caractere ao buffer e restaura linha/coluna."""
+        if self._unget_char is not None:
+            raise RuntimeError("InputBuffer: tentativa de unget duplo.")
+        self._unget_char = ch
+        self.linha = self._linha_anterior
+        self.coluna = self._coluna_anterior
+
+    def close(self):
+        if not self._fechado:
+            self._arquivo.close()
+            self._fechado = True
+
 
 class Lexer:
     """
@@ -144,37 +257,37 @@ class Lexer:
       4. Token         – emissão do átomo com classe, lexema, linha e coluna
     """
 
-    MAX_ID_LEN = 30   # limite de comprimento de identificadores
+    MAX_ID_LEN = 30
 
     def __init__(self):
         self.symtable = SymbolTable()
 
-        # Tabela de palavras e símbolos reservados  (chave → código de átomo)
+
         self.reserved_words = {
-            # ── Estrutura Global ────────────────────────────────────
+
             "PROGRAM"         : "A01",
             "DECLARATIONS"    : "A02",
             "ENDDECLARACIONS" : "A03",
             "ENDPROGRAM"      : "A04",
-            "RETURN"          : "A05",   # A05 (A07 era duplicata de FUNCTIONS)
+            "RETURN"          : "A05",
             "ENDFUNCTION"     : "A06",
             "FUNCTIONS"       : "A07",
             "ENDFUNCTIONS"    : "A08",
 
-            # ── Palavras-Chave de Configuração ──────────────────────
+
             "VARTYPE"         : "A13",
             "FUNCTYPE"        : "A14",
             "PARAMTYPE"       : "A18",
             "VOID"            : "A35",
 
-            # ── Tipos de Dados ──────────────────────────────────────
+
             "INTEGER"         : "A30",
             "REAL"            : "A20",
             "STRING"          : "A32",
             "CHARACTER"       : "A33",
             "BOOLEAN"         : "A34",
 
-            # ── Estruturas de Controle ──────────────────────────────
+
             "IF"              : "A15",
             "ELSE"            : "A16",
             "ENDIF"           : "A17",
@@ -183,11 +296,11 @@ class Lexer:
             "BREAK"           : "A28",
             "PRINT"           : "A29",
 
-            # ── Literais Booleanos ──────────────────────────────────
+
             "TRUE"            : "A40",
             "FALSE"           : "A41",
 
-            # ── Delimitadores ───────────────────────────────────────
+
             ";"  : "B01",
             ":"  : "B04",
             ","  : "B03",
@@ -198,7 +311,7 @@ class Lexer:
             "{"  : "B10",
             "}"  : "B11",
 
-            # ── Operadores ──────────────────────────────────────────
+
             ":=" : "B12",
             "+"  : "B13",
             "-"  : "B14",
@@ -218,14 +331,39 @@ class Lexer:
         self.errors: list[str]   = []
         self._buf: InputBuffer | None = None
 
-    # ── verificação de reservado ───────────────────────────────────────
+
     def check_reserved(self, lexeme: str) -> str | None:
         """Retorna o código do átomo se o lexeme for reservado, senão None."""
         return self.reserved_words.get(lexeme.upper(), None)
 
-    # ─────────────────────────────────────────────────────────────────
-    # CAMADA 2 — Filtro de 1º nível
-    # ─────────────────────────────────────────────────────────────────
+    def _truncate_atom(
+        self,
+        lexeme: str,
+        line: int,
+        atom_name: str,
+        closing_delimiter: str | None = None,
+        ensure_numeric: bool = False,
+    ) -> str:
+        """Aplica o limite universal de 30 caracteres validos por atomo."""
+        if len(lexeme) <= self.MAX_ID_LEN:
+            return lexeme
+
+        truncated = lexeme[:self.MAX_ID_LEN]
+        if closing_delimiter and lexeme.endswith(closing_delimiter):
+            truncated = truncated[: self.MAX_ID_LEN - 1] + closing_delimiter
+        if ensure_numeric and truncated.endswith('.'):
+            truncated = truncated[:-1]
+
+        self.errors.append(
+            f"Aviso na linha {line}: {atom_name} "
+            f"'{lexeme}' truncado para '{truncated}' "
+            f"({self.MAX_ID_LEN} chars maximos)."
+        )
+        return truncated
+
+
+
+
     def _skip(self):
         """
         Filtro de 1º nível (descarte silencioso).
@@ -236,6 +374,7 @@ class Lexer:
           - Quebra de linha (\n)             → descartada (InputBuffer
                                                atualiza self._buf.linha)
           - Comentário de linha // … \n      → trecho inteiro descartado
+          - Comentário de bloco /* … */      → trecho inteiro descartado
 
         Ao retornar, o próximo peek() do buffer é sempre um caractere
         significativo ou EOF_SENTINEL.
@@ -248,27 +387,38 @@ class Lexer:
                 buf.advance()
                 continue
 
-            # Comentário de linha: prefixo //
+
             if ch == '/':
-                buf.advance()           # consome '/'
+                buf.advance()
                 if buf.peek() == '/':
-                    buf.advance()       # consome segundo '/'
+                    buf.advance()
                     while True:
                         c = buf.peek()
                         if c in ('\n', InputBuffer.EOF_SENTINEL):
                             break
                         buf.advance()
                     continue
+                if buf.peek() == '*':
+                    buf.advance()
+                    anterior = ''
+                    while True:
+                        c = buf.advance()
+                        if c == InputBuffer.EOF_SENTINEL:
+                            break
+                        if anterior == '*' and c == '/':
+                            break
+                        anterior = c
+                    continue
                 else:
-                    # era só uma barra — devolve e para
+
                     buf.unget('/')
                     break
 
-            break   # caractere significativo ou EOF
+            break
 
-    # ─────────────────────────────────────────────────────────────────
-    # CAMADA 3 — Autômato de formação de lexemas
-    # ─────────────────────────────────────────────────────────────────
+
+
+
     def next_token(self) -> Token:
         """
         Reconhece e retorna o próximo Token.
@@ -285,19 +435,19 @@ class Lexer:
         """
         buf = self._buf
 
-        # ── Filtro de 1º nível (Camada 2) ────────────────────────
+
         self._skip()
 
-        # ── Ramo 0: EOF ───────────────────────────────────────────
+
         if buf.peek() == InputBuffer.EOF_SENTINEL:
             return Token("EOF", "", buf.linha, buf.coluna)
 
-        # Captura posição inicial do lexema (após o filtro)
+
         linha_tok  = buf.linha
         coluna_tok = buf.coluna
         ch         = buf.peek()
 
-        # ── Ramo 1: Identificadores / Palavras Reservadas (S_ALFA) ─
+
         if ch.isalpha() or ch == '_':
             lexema = []
             while True:
@@ -323,48 +473,60 @@ class Lexer:
             if codigo:
                 tok = Token(codigo, lexema_truncado.upper(), linha_tok, coluna_tok)
             else:
-                self.symtable.register_identifier(
+                indice_tab = self.symtable.register_identifier(
                     lexeme    = lexema_truncado.upper(),
                     atom_code = "C01",
                     line      = linha_tok,
                     len_before= len_antes,
                     len_after = len_depois,
                 )
-                tok = Token("C01", lexema_truncado.upper(), linha_tok, coluna_tok)
+                tok = Token("C01", lexema_truncado.upper(), linha_tok, coluna_tok, indice_tab)
 
             self.tokens.append(tok)
             return tok
 
-        # ── Ramo 2: Literais Numéricos (S_INT / S_REAL → C02) ─────
+
         if ch.isdigit():
             lexema = []
             while buf.peek().isdigit():
                 lexema.append(buf.advance())
 
-            # Lookahead para parte decimal: '.' seguido de dígito
+
             if buf.peek() == '.':
-                buf.advance()          # consome '.' temporariamente
+                buf.advance()
                 if buf.peek().isdigit():
                     lexema.append('.')
                     while buf.peek().isdigit():
                         lexema.append(buf.advance())
                 else:
-                    # '.' não faz parte do número — devolve
+
                     buf.unget('.')
 
-            tok = Token("C02", "".join(lexema), linha_tok, coluna_tok)
+            lexema_truncado = self._truncate_atom(
+                "".join(lexema),
+                linha_tok,
+                "constante numerica",
+                ensure_numeric=True,
+            )
+            tok = Token("C02", lexema_truncado, linha_tok, coluna_tok)
             self.tokens.append(tok)
             return tok
 
-        # ── Ramo 3: Literais String (S_STR → C03) ────────────────
+
         if ch == '"':
-            buf.advance()          # consome aspas de abertura
+            buf.advance()
             lexema = ['"']
             while True:
                 c = buf.peek()
                 if c == '"':
                     lexema.append(buf.advance())
-                    tok = Token("C03", "".join(lexema), linha_tok, coluna_tok)
+                    lexema_truncado = self._truncate_atom(
+                        "".join(lexema),
+                        linha_tok,
+                        "cadeia de caracteres (String)",
+                        closing_delimiter='"',
+                    )
+                    tok = Token("C03", lexema_truncado, linha_tok, coluna_tok)
                     self.tokens.append(tok)
                     return tok
                 if c in ('\n', InputBuffer.EOF_SENTINEL):
@@ -372,19 +534,31 @@ class Lexer:
                         f"Erro na linha {linha_tok}: "
                         f"cadeia de caracteres (String) nao fechada."
                     )
-                    # descarta o resto da linha e retorna erro
-                    return Token("ERRO", "".join(lexema), linha_tok, coluna_tok)
+
+                    lexema_truncado = self._truncate_atom(
+                        "".join(lexema),
+                        linha_tok,
+                        "cadeia de caracteres (String)",
+                        closing_delimiter='"',
+                    )
+                    return Token("ERRO", lexema_truncado, linha_tok, coluna_tok)
                 lexema.append(buf.advance())
 
-        # ── Ramo 4: Literais Char (S_CHAR → C04) ─────────────────
+
         if ch == "'":
-            buf.advance()          # consome aspas de abertura
+            buf.advance()
             lexema = ["'"]
             while True:
                 c = buf.peek()
                 if c == "'":
                     lexema.append(buf.advance())
-                    tok = Token("C04", "".join(lexema), linha_tok, coluna_tok)
+                    lexema_truncado = self._truncate_atom(
+                        "".join(lexema),
+                        linha_tok,
+                        "constante de caractere (Char)",
+                        closing_delimiter="'",
+                    )
+                    tok = Token("C04", lexema_truncado, linha_tok, coluna_tok)
                     self.tokens.append(tok)
                     return tok
                 if c in ('\n', InputBuffer.EOF_SENTINEL):
@@ -392,77 +566,94 @@ class Lexer:
                         f"Erro na linha {linha_tok}: "
                         f"constante de caractere (Char) nao fechada."
                     )
-                    return Token("ERRO", "".join(lexema), linha_tok, coluna_tok)
+                    lexema_truncado = self._truncate_atom(
+                        "".join(lexema),
+                        linha_tok,
+                        "constante de caractere (Char)",
+                        closing_delimiter="'",
+                    )
+                    return Token("ERRO", lexema_truncado, linha_tok, coluna_tok)
                 lexema.append(buf.advance())
 
-        # ── Ramos 5 e 6: Operadores (longest-match) ───────────────
+
         c1 = buf.advance()
         c2 = buf.peek()
         par = c1 + c2
 
-        # Ramo 5: operador composto de 2 chars
+
         codigo = self.check_reserved(par)
         if codigo:
-            buf.advance()          # consome o 2º caractere
+            buf.advance()
             tok = Token(codigo, par, linha_tok, coluna_tok)
             self.tokens.append(tok)
             return tok
 
-        # Ramo 6: símbolo de 1 char
+
         codigo = self.check_reserved(c1)
         if codigo:
             tok = Token(codigo, c1, linha_tok, coluna_tok)
             self.tokens.append(tok)
             return tok
 
-        # ── Ramo 7: Correção de erros ─────────────────────────────
+
         self.errors.append(
             f"Erro na linha {linha_tok}: "
             f"caractere invalido '{c1}' desconsiderado."
         )
-        return self.next_token()   # retrocede e tenta o próximo
+        return self.next_token()
 
-    # ─────────────────────────────────────────────────────────────────
-    # Varredura completa
-    # ─────────────────────────────────────────────────────────────────
-    def tokenize(self, codigo_fonte: str):
+
+
+
+    def tokenize(self, caminho_arquivo: str):
         """Varre o código fonte do início ao fim, preenchendo self.tokens."""
         self.tokens   = []
         self.errors   = []
-        self._buf     = InputBuffer(codigo_fonte)
+        self._buf     = InputBuffer(caminho_arquivo)
 
-        while True:
-            tok = self.next_token()
-            if tok.classe == "EOF":
-                break
+        try:
+            while True:
+                tok = self.next_token()
+                if tok.classe == "EOF":
+                    break
+        finally:
+            self._buf.close()
 
-    # ─────────────────────────────────────────────────────────────────
-    # Geração do relatório .LEX
-    # ─────────────────────────────────────────────────────────────────
+
+
+
     def generate_lex(self, source_filename: str) -> str:
-        sep = "-" * 70
+        sep = "-" * 64
         lines = [
-            sep,
-            "  Analisador Lexico — BobEnzo2026-1             EQ04",
-            f"  Arquivo: {source_filename}",
-            sep,
-            f"  {'Linha':>5}  {'Coluna':>6}  {'Classe':<20}  Lexema",
-            sep,
+            "Codigo da Equipe: EQ04",
+            "",
+            "Componentes:",
+            "Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377",
+            "Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992",
+            "Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059",
+            "Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382",
+            "",
+            "RELATORIO DA ANALISE LEXICA.",
+            f"Texto fonte analisado: {source_filename}",
+            "",
         ]
 
         for tok in self.tokens:
+            indice = tok.indice_tab if tok.indice_tab is not None else "-"
             lines.append(
-                f"  {tok.linha:>5}  {tok.coluna:>6}  {tok.classe:<20}  {tok.lexema}"
+                f"Lexeme: {tok.lexema}, Codigo: {tok.classe}, "
+                f"indiceTabSimb: {indice}, Linha: {tok.linha}."
             )
 
-        lines.append(sep)
-
         if self.errors:
+            lines.append("")
+            lines.append(sep)
             lines.append(f"  ERROS / AVISOS LEXICOS ({len(self.errors)}):")
             for err in self.errors:
                 lines.append(f"    {err}")
             lines.append(sep)
 
+        lines.append("")
         lines.append(f"  Total de tokens reconhecidos : {len(self.tokens)}")
         lines.append(f"  Total de erros lexicos       : {len(self.errors)}")
         lines.append(sep)

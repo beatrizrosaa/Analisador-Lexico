@@ -17,7 +17,7 @@ from lexer import Lexer
 
 
 def main():
-    # ── 1. Recebimento e validação do parâmetro de entrada ─────────
+
     if len(sys.argv) < 2:
         print("Erro: forneça o nome do arquivo fonte como parâmetro.")
         print("Uso:  python main.py <NomeDoArquivo>")
@@ -33,19 +33,15 @@ def main():
         print(f"Erro: arquivo fonte '{arquivo_entrada}' não encontrado.")
         sys.exit(1)
 
-    # ── 2. Leitura do arquivo fonte ────────────────────────────────
-    with open(arquivo_entrada, "r", encoding="utf-8") as f:
-        codigo_fonte = f.read()
 
-    # ── 3. Instanciação e execução do analisador léxico ───────────
     lexer = Lexer()
-    lexer.tokenize(codigo_fonte)
+    lexer.tokenize(arquivo_entrada)
 
     print("[*] Análise léxica concluída.")
     if lexer.errors:
         print(f"[!] {len(lexer.errors)} erro(s)/aviso(s) léxico(s) detectado(s).")
 
-    # ── 4. Geração e gravação dos relatórios ───────────────────────
+
     relatorio_lex = lexer.generate_lex(arquivo_entrada)
     relatorio_tab = lexer.symtable.generate_tab(arquivo_entrada)
 

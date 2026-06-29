@@ -1,107 +1,148 @@
 """
-symtable.py — Tabela de Símbolos para o compilador BobEnzo
+symtable.py - Tabela de Simbolos para o compilador BobEnzo
 BobEnzo2026-1 | EQ04
 
-Armazena identificadores (C01) encontrados durante a análise léxica,
-mantendo a ordem estrita de primeira aparição e o histórico de ocorrências
-(linha de cada uso).
+Armazena uma unica entrada para cada identificador (C01), mantendo a ordem
+de primeira aparicao e as cinco primeiras linhas onde o simbolo apareceu.
 """
 
 
-class TokenOccurrence:
-    """Representa uma ocorrência individual de um identificador no fonte."""
-    def __init__(self, lexema: str, classe: str, linha: int, len_before: int, len_after: int):
-        self.lexema     = lexema
-        self.classe     = classe
-        self.linha      = linha
-        self.len_before = len_before   # comprimento original antes da truncagem
-        self.len_after  = len_after    # comprimento após truncagem (≤ 30)
+class SymbolEntry:
+    """Representa uma entrada unica da tabela de simbolos."""
+
+    MAX_LINES = 5
+
+    def __init__(
+        self,
+        index: int,
+        lexeme: str,
+        atom_code: str,
+        line: int,
+        len_before: int,
+        len_after: int,
+        symbol_type: str = "-",
+    ):
+        self.index = index
+        self.lexeme = lexeme
+        self.atom_code = atom_code
+        self.len_before = len_before
+        self.len_after = len_after
+        self.symbol_type = symbol_type
+        self.lines = []
+        self.occurrences = 0
+        self.add_occurrence(line)
+
+    def add_occurrence(self, line: int):
+        self.occurrences += 1
+        if len(self.lines) < self.MAX_LINES:
+            self.lines.append(line)
 
 
 class SymbolTable:
     """
-    Tabela de Símbolos do Static Checker BobEnzo.
+    Tabela de Simbolos do Static Checker BobEnzo.
 
     Estrutura interna:
-      _table   : dict[lexema → list[TokenOccurrence]]  – todas as ocorrências
-      _order   : list[lexema]                           – ordem de 1ª aparição
-      _indices : dict[lexema → int]                     – índice único 1-based
+      _table   : dict[lexema -> SymbolEntry] - uma entrada por identificador
+      _order   : list[lexema]                - ordem de primeira aparicao
+      _indices : dict[lexema -> int]         - indice unico 1-based
     """
 
     def __init__(self):
-        self._table   = {}
-        self._order   = []
+        self._table = {}
+        self._order = []
         self._indices = {}
+        self._total_occurrences = 0
 
-    # ── inserção ──────────────────────────────────────────────────────
     def register_identifier(
         self,
-        lexeme    : str,
-        atom_code : str,
-        line      : int,
+        lexeme: str,
+        atom_code: str,
+        line: int,
         len_before: int,
-        len_after : int,
+        len_after: int,
+        symbol_type: str = "-",
     ) -> int:
         """
-        Registra uma ocorrência do identificador.
+        Registra a ocorrencia de um identificador e retorna seu indice unico.
 
-        Se o lexema for inédito, cria nova entrada na tabela.
-        Caso contrário, acrescenta apenas a ocorrência (linha de uso).
-
-        Retorna o índice único (1-based) do identificador.
+        Se o lexema for inedito, cria uma nova entrada. Caso contrario, apenas
+        atualiza o total de ocorrencias e a lista das cinco primeiras linhas.
         """
         lex = lexeme.upper()
+        self._total_occurrences += 1
 
         if lex not in self._table:
-            self._table[lex] = []
+            index = len(self._order) + 1
             self._order.append(lex)
-            self._indices[lex] = len(self._order)
+            self._indices[lex] = index
+            self._table[lex] = SymbolEntry(
+                index=index,
+                lexeme=lex,
+                atom_code=atom_code,
+                line=line,
+                len_before=len_before,
+                len_after=len_after,
+                symbol_type=symbol_type,
+            )
+        else:
+            self._table[lex].add_occurrence(line)
 
-        ocorrencia = TokenOccurrence(
-            lexema     = lex,
-            classe     = atom_code,
-            linha      = line,
-            len_before = len_before,
-            len_after  = len_after,
-        )
-        self._table[lex].append(ocorrencia)
         return self._indices[lex]
 
-    # ── iteração ──────────────────────────────────────────────────────
-    def symbols(self):
-        """Itera (lexema, lista_de_ocorrencias) na ordem de inserção."""
-        for lex in self._order:
-            yield lex, self._table[lex]
+    def set_symbol_type(self, lexeme: str, symbol_type: str):
+        """Atualiza o tipo de um simbolo quando a etapa sintatica definir isso."""
+        if len(symbol_type) != 2:
+            raise ValueError("Tipo de simbolo deve usar sigla de dois caracteres.")
 
-    # ── geração do relatório .TAB ─────────────────────────────────────
+        lex = lexeme.upper()
+        if lex not in self._table:
+            raise KeyError(f"Simbolo nao encontrado na tabela: {lex}")
+
+        self._table[lex].symbol_type = symbol_type.upper()
+
+    def symbols(self):
+        """Itera entradas na ordem de insercao."""
+        for lex in self._order:
+            yield self._table[lex]
+
     def generate_tab(self, source_filename: str) -> str:
-        """Gera o relatório .TAB como string, uma linha por ocorrência."""
-        sep = "-" * 70
+        """Gera o relatorio .TAB com uma entrada unica por identificador."""
+        sep = "-" * 64
         lines = [
-            sep,
-            "  Tabela de Simbolos — BobEnzo2026-1            EQ04",
-            f"  Arquivo: {source_filename}",
-            sep,
-            f"  {'#':>4}  {'Lexema':<20}  {'Classe':<8}  "
-            f"{'Linha':>5}  {'AntTrunc':>8}  {'DepTrunc':>8}",
-            sep,
+            "Codigo da Equipe: EQ04",
+            "",
+            "Componentes:",
+            "Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377",
+            "Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992",
+            "Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059",
+            "Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382",
+            "",
+            "RELATORIO DA TABELA DE SIMBOLOS.",
+            f"Texto fonte analisado: {source_filename}",
+            "",
         ]
 
-        entry_num = 1
-        for lexema, ocorrencias in self.symbols():
-            for oc in ocorrencias:
-                lines.append(
-                    f"  {entry_num:>4}  {oc.lexema:<20}  {oc.classe:<8}  "
-                    f"{oc.linha:>5}  {oc.len_before:>8}  {oc.len_after:>8}"
-                )
-                entry_num += 1
+        for entry in self.symbols():
+            lines.extend(
+                [
+                    f"Entrada: {entry.index}, Codigo: {entry.atom_code}, Lexeme: {entry.lexeme},",
+                    (
+                        f"QtdCharsAntesTrunc: {entry.len_before}, "
+                        f"QtdCharDepoisTrunc: {entry.len_after},"
+                    ),
+                    f"TipoSimb: {entry.symbol_type}, Linhas: {tuple(entry.lines)}.",
+                    sep,
+                    "",
+                ]
+            )
 
-        total_reservados = 36
+        if lines[-1] == "":
+            lines.pop()
 
-        lines.append(sep)
-        lines.append(f"  Total de identificadores distintos : {len(self._order)}")
-        lines.append(f"  Total de ocorrencias registradas   : {entry_num - 1}")
-        lines.append(f"  Palavras reservadas da linguagem   : {total_reservados}")
+        lines.append(f"Total de identificadores distintos : {len(self._order)}")
+        lines.append(f"Total de ocorrencias registradas   : {self._total_occurrences}")
+        lines.append("Palavras reservadas da linguagem   : 36")
         lines.append(sep)
 
         return "\n".join(lines)
