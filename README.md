@@ -1,253 +1,157 @@
-# Analisador Léxico - BobEnzo2026-1
+# Analisador Lexico - BobEnzo2026-1
 
-**EQ04** - Átila Bezerra Almeida, Beatriz Rosa de Almeida, Guilherme Gradin Costa e Uriel Henrique Ribeiro Oliveira
-
----
-
-## O que é
-
-Static Checker (analisador léxico) para a linguagem **BobEnzo**, desenvolvido para a disciplina de Compiladores. Lê um arquivo-fonte `.261`, classifica cada átomo da linguagem e produz dois relatórios:
-
-- **`.LEX`** - lista de todos os tokens reconhecidos (lexema, código, índice na tabela e linha)
-- **`.TAB`** - tabela de símbolos com os identificadores encontrados
-
----
-
-## Pré-requisitos
-
-- Python 3.10 ou superior
-- Nenhuma dependência externa
-
----
-
-## Estrutura do projeto
-
-```
-.
-├── main.py        # controlador principal - executa o lexer e grava .LEX e .TAB
-├── lexer.py       # analisador léxico em quatro camadas
-├── symtable.py    # tabela de símbolos
-└── <nome>.261     # arquivo-fonte BobEnzo a ser analisado
-```
-
----
+Static Checker lexico para a linguagem BobEnzo2026-1. O programa le um arquivo-fonte `.261`, gera o relatorio de tokens `.LEX` e a tabela de simbolos `.TAB`.
 
 ## Como executar
 
 ```bash
 python main.py <NomeDoArquivo>
-# ou
 python main.py <NomeDoArquivo>.261
 ```
 
-A extensão `.261` é adicionada automaticamente se omitida. O arquivo deve estar no diretório atual ou o caminho completo deve ser fornecido.
-
-**Exemplos:**
+A extensao `.261` pode ser omitida. Quando um caminho e informado, os relatorios sao gravados no mesmo caminho base:
 
 ```bash
-python main.py bobenzo
-python main.py bobenzo.261
-python main.py estresse
-python main.py estresse.261
+python main.py pasta/Teste
 ```
 
-Como o log de debug do `InputBuffer` está ativo, a execução também mostra quando cada metade do buffer é carregada do disco.
+gera:
 
-Saída esperada para `bobenzo`:
-```
-[DEBUG Buffer] Carregando chunk do disco na PRIMEIRA metade do array (Tamanho lido: 407 chars)
-[*] Análise léxica concluída.
-[!] 4 erro(s)/aviso(s) léxico(s) detectado(s).
-[+] Relatório léxico gravado em : bobenzo.LEX
-[+] Tabela de símbolos gravada em: bobenzo.TAB
+```text
+pasta/Teste.LEX
+pasta/Teste.TAB
 ```
 
-Saída esperada para `estresse`:
-```
-[DEBUG Buffer] Carregando chunk do disco na PRIMEIRA metade do array (Tamanho lido: 4095 chars)
-[DEBUG Buffer] Carregando chunk do disco na SEGUNDA metade do array (Tamanho lido: 4095 chars)
-[DEBUG Buffer] Carregando chunk do disco na PRIMEIRA metade do array (Tamanho lido: 4095 chars)
-[DEBUG Buffer] ...
-[*] Análise léxica concluída.
-[+] Relatório léxico gravado em : estresse.LEX
-[+] Tabela de símbolos gravada em: estresse.TAB
+## Arquivos
+
+```text
+main.py      entrada do programa e geracao dos relatorios
+lexer.py     InputBuffer, Token e reconhecimento lexico
+symtable.py  tabela de simbolos
 ```
 
-Os arquivos `<nome>.LEX` e `<nome>.TAB` são criados no mesmo diretório.
+## Regras implementadas
 
----
+- A linguagem e case-insensitive; lexemas internos sao normalizados para maiusculas.
+- Comentarios `//` e `/* ... */` sao descartados sem gerar token.
+- Caracteres invalidos sao filtrados sem gerar erro e sem funcionar como delimitador de atomos.
+- Atomos sao truncados para 30 caracteres no token e na tabela, mantendo os tamanhos antes/depois da truncagem.
+- `PROGRAM nome` registra `nome` como `C03`.
+- `FUNCTYPE tipo : nome` registra `nome` como `C02`.
+- Demais identificadores sao `C01`.
+- Declaracoes `VARTYPE tipo : x, y` inferem `TipoSimb` quando possivel.
+- Declaracoes `VARTYPE tipo [] : v[10]` inferem tipo de vetor quando possivel.
+- A tabela registra simbolos `C01` a `C07`, com chave por `(codigo, lexema)`.
 
-## Arquitetura
+## Codigos principais
 
-O léxico opera em quatro camadas:
+Palavras reservadas:
 
-### Camada 1 - `InputBuffer` (`lexer.py`)
-
-Buffer de dupla metade com sentinela. Lê o arquivo sob demanda em chunks de até 4 095 caracteres. O rastreamento de linha e coluna é mantido internamente.
-
-### Camada 2 - `_skip()` (`lexer.py`)
-
-Filtro de 1º nível. Descarta silenciosamente espaços, tabulações, retornos de carro, quebras de linha, comentários de linha (`// … \n`) e comentários de bloco (`/* … */`). Nenhum desses caracteres gera token nem mensagem de erro.
-
-### Camada 3 - `next_token()` (`lexer.py`)
-
-Autômato de reconhecimento com 7 ramos:
-
-| Ramo | Padrão | Classe emitida |
-|------|--------|----------------|
-| 1 | Letra ou `_` → acumula alfanuméricos, trunca em 30 chars | `C01` (identificador) ou `Axx` (reservado) |
-| 2 | Dígito → acumula inteiro; se seguido de `.dígito`, acumula real | `C02` |
-| 3 | `"` → acumula até `"` fechante (mesmo linha) | `C03` (string) |
-| 4 | `'` → acumula até `'` fechante (mesmo linha) | `C04` (char) |
-| 5 | 2 chars compondo operador reservado  | `Bxx` |
-| 6 | 1 char reservado | `Bxx` |
-| 7 | Qualquer outro → descarta e rechamada (recuperação de erro) | - |
-
-### Camada 4 - `Token`
-
-Estrutura com quatro campos: `classe`, `lexema`, `linha`, `coluna`.
-
----
-
-## Tabela de classes de átomos
-
-### Palavras reservadas (A)
-
-| Código | Palavra | Código | Palavra |
-|--------|---------|--------|---------|
-| A01 | PROGRAM | A20 | REAL |
-| A02 | DECLARATIONS | A26 | WHILE |
-| A03 | ENDDECLARACIONS | A27 | ENDWHILE |
-| A04 | ENDPROGRAM | A28 | BREAK |
-| A05 | RETURN | A29 | PRINT |
-| A06 | ENDFUNCTION | A30 | INTEGER |
-| A07 | FUNCTIONS | A32 | STRING |
-| A08 | ENDFUNCTIONS | A33 | CHARACTER |
-| A13 | VARTYPE | A34 | BOOLEAN |
-| A14 | FUNCTYPE | A35 | VOID |
-| A15 | IF | A40 | TRUE |
-| A16 | ELSE | A41 | FALSE |
-| A17 | ENDIF | A18 | PARAMTYPE |
-
-### Símbolos e operadores (B)
-
-| Código | Símbolo | Código | Símbolo |
-|--------|---------|--------|---------|
-| B01 | `;` | B13 | `+` |
-| B03 | `,` | B14 | `-` |
-| B04 | `:` | B15 | `*` |
-| B05 | `(` | B16 | `/` |
-| B06 | `)` | B17 | `%` |
-| B08 | `[` | B18 | `==` |
-| B09 | `]` | B19 | `!=` |
-| B10 | `{` | B20 | `<` |
-| B11 | `}` | B21 | `<=` |
-| B12 | `:=` | B22 | `>` |
-| B24 | `#` | B23 | `>=` |
-
-### Constantes léxicas (C)
-
-| Código | Tipo |
-|--------|------|
-| C01 | Identificador (variável, função, nome do programa) |
-| C02 | Constante numérica (inteiro ou real) |
-| C03 | Constante string (entre `"…"`) |
-| C04 | Constante char (entre `'…'`) |
-
----
-
-## Regras léxicas
-
-- **Identificadores:** iniciam com letra ou `_`, seguidos de letras, dígitos ou `_`. Limite de 30 caracteres; excedentes são truncados com aviso.
-- **Inteiros:** sequência de dígitos sem ponto.
-- **Reais:** dígitos, ponto, dígitos (`3.14`). O ponto seguido de não-dígito é tratado como caractere inválido.
-- **Strings:** entre aspas duplas, na mesma linha. String não fechada gera erro léxico.
-- **Chars:** entre aspas simples, na mesma linha. Char não fechado gera erro léxico.
-- **Comentários:** `//` até o fim da linha e `/* ... */` em bloco. Descartados sem gerar token.
-- **Palavras reservadas:** reconhecidas em maiúsculas e minúsculas (a comparação é case-insensitive).
-- **Operadores:** longest-match de 2 chars primeiro (`:=`, `==`, `!=`, `<=`, `>=`); se não casarem, tenta 1 char.
-- **Caracteres inválidos:** descartados com mensagem de erro; análise continua no próximo caractere.
-
----
-
-## Formato dos relatórios
-
-Os relatórios começam com o código da equipe, os componentes, o título do relatório e o arquivo fonte analisado.
-
-### `.LEX`
-
-```
-Codigo da Equipe: EQ04
-
-Componentes:
-Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377
-Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992
-Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
-Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
-
-RELATORIO DA ANALISE LEXICA.
-Texto fonte analisado: bobenzo.261
-
-Lexeme: PROGRAM, Codigo: A01, indiceTabSimb: -, Linha: 3.
-Lexeme: TESTE, Codigo: C01, indiceTabSimb: 1, Linha: 3.
-Lexeme: DECLARATIONS, Codigo: A02, indiceTabSimb: -, Linha: 5.
-...
-
-----------------------------------------------------------------
-  ERROS / AVISOS LEXICOS (N):
-    Erro na linha X: ...
-----------------------------------------------------------------
-
-  Total de tokens reconhecidos : N
-  Total de erros lexicos       : N
-----------------------------------------------------------------
+```text
+BOOLEAN A01  BREAK A02  CHARACTER A03  DECLARATIONS A04
+ELSE A05  ENDDECLARATIONS A06  ENDFUNCTION A07  ENDFUNCTIONS A08
+ENDIF A09  ENDPROGRAM A10  ENDWHILE A11  FALSE A12
+FUNCTIONS A13  FUNCTYPE A14  IF A15  INTEGER A16
+PARAMTYPE A17  PRINT A18  PROGRAM A19  REAL A20
+RETURN A21  STRING A22  TRUE A23  VARTYPE A24
+VOID A25  WHILE A26
 ```
 
-Cada token é registrado em uma linha:
+Simbolos reservados:
 
-```
-Lexeme: <lexema>, Codigo: <classe>, indiceTabSimb: <indice ou ->, Linha: <linha>.
-```
-
-Quando não existem erros ou avisos, o bloco `ERROS / AVISOS LEXICOS` não é incluído.
-
-### `.TAB`
-
-```
-Codigo da Equipe: EQ04
-
-Componentes:
-Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377
-Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992
-Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
-Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
-
-RELATORIO DA TABELA DE SIMBOLOS.
-Texto fonte analisado: bobenzo.261
-
-Entrada: 1, Codigo: C01, Lexeme: TESTE,
-QtdCharsAntesTrunc: 5, QtdCharDepoisTrunc: 5,
-TipoSimb: -, Linhas: (3,).
-----------------------------------------------------------------
-
-Entrada: 2, Codigo: C01, Lexeme: VALOR1,
-QtdCharsAntesTrunc: 6, QtdCharDepoisTrunc: 6,
-TipoSimb: -, Linhas: (6,).
-----------------------------------------------------------------
-
-  Total de identificadores distintos : N
-  Total de ocorrencias registradas   : N
-  Palavras reservadas da linguagem   : 36
-----------------------------------------------------------------
+```text
+; B01    , B02    : B03    := B04   ? B05
+( B06    ) B07    [ B08    ] B09    { B10    } B11
++ B12    - B13    * B14    / B15    % B16
+== B17   != B18   # B18    < B19    <= B20   > B21   >= B22
 ```
 
-Cada identificador distinto é registrado em um bloco:
+Identificadores e constantes:
 
-```
-Entrada: <indice>, Codigo: C01, Lexeme: <identificador>,
-QtdCharsAntesTrunc: <tamanho original>, QtdCharDepoisTrunc: <tamanho final>,
-TipoSimb: <tipo ou ->, Linhas: (<ate cinco primeiras linhas>,).
-----------------------------------------------------------------
+```text
+variable C01       functionName C02   programName C03
+stringConst C04    charConst C05      intConst C06      realConst C07
 ```
 
-`QtdCharsAntesTrunc` é o tamanho antes da truncagem. `QtdCharDepoisTrunc` é o tamanho depois da truncagem, limitado a 30 caracteres.
+## Testes manuais obrigatorios
+
+Crie um arquivo `.261` com cada entrada abaixo e execute `python main.py <nome>`.
+
+Teste 1:
+
+```text
+var1 var2 var3
+var1 var1 var1
+var2 var2 var1
+; := [ real
+```
+
+Esperado: `VAR1`, `VAR2`, `VAR3` como `C01`; `;` como `B01`; `:=` como `B04`; `[` como `B08`; `REAL` como `A20`.
+
+Teste 2:
+
+```text
+program meuPrograma
+declarations
+varType integer: x, y
+endDeclarations
+endProgram
+```
+
+Esperado: `PROGRAM A19`, `MEUPROGRAMA C03`, `VARTYPE A24`, `INTEGER A16`, `X/Y C01` com `TipoSimb IN`.
+
+Teste 3:
+
+```text
+funcType integer: soma(?)
+return 10
+endFunction
+```
+
+Esperado: `FUNCTYPE A14`, `INTEGER A16`, `SOMA C02`, `? B05`, `RETURN A21`, `10 C06`, `ENDFUNCTION A07`.
+
+Teste 4:
+
+```text
+va@r1
+```
+
+Esperado: um unico token `VAR1 C01`, sem erro lexico para `@`.
+
+Teste 5:
+
+```text
+123
+123.45
+123.45e10
+123.45e-10
+123.45e+10
+```
+
+Esperado: `123 C06`; os demais como `C07`.
+
+Teste 6:
+
+```text
+"ABC 123 $_."
+'A'
+```
+
+Esperado: string como `C04`; char como `C05`.
+
+## Formato dos relatorios
+
+`.LEX` lista os tokens na ordem encontrada:
+
+```text
+Lexeme: VAR1, Codigo: C01, indiceTabSimb: 1, Linha: 1.
+Lexeme: ;, Codigo: B01, indiceTabSimb: -, Linha: 4.
+```
+
+`.TAB` lista a situacao final da tabela:
+
+```text
+Entrada: 1, Codigo: C01, Lexeme: VAR1,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (1, 2, 3).
+```

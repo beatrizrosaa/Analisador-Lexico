@@ -9,66 +9,71 @@ Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99
 RELATORIO DA TABELA DE SIMBOLOS.
 Texto fonte analisado: bobenzo.261
 
-Entrada: 1, Codigo: C01, Lexeme: TESTE,
+Entrada: 1, Codigo: C03, Lexeme: TESTE,
 QtdCharsAntesTrunc: 5, QtdCharDepoisTrunc: 5,
 TipoSimb: -, Linhas: (3,).
 ----------------------------------------------------------------
 
 Entrada: 2, Codigo: C01, Lexeme: VALOR1,
 QtdCharsAntesTrunc: 6, QtdCharDepoisTrunc: 6,
-TipoSimb: -, Linhas: (6,).
+TipoSimb: IN, Linhas: (6,).
 ----------------------------------------------------------------
 
 Entrada: 3, Codigo: C01, Lexeme: VALOR2,
 QtdCharsAntesTrunc: 6, QtdCharDepoisTrunc: 6,
-TipoSimb: -, Linhas: (7,).
+TipoSimb: FP, Linhas: (7,).
 ----------------------------------------------------------------
 
 Entrada: 4, Codigo: C01, Lexeme: ATIVO,
 QtdCharsAntesTrunc: 5, QtdCharDepoisTrunc: 5,
-TipoSimb: -, Linhas: (8,).
+TipoSimb: BL, Linhas: (8,).
 ----------------------------------------------------------------
 
-Entrada: 5, Codigo: C01, Lexeme: EXEMPLO,
+Entrada: 5, Codigo: C01, Lexeme: ENDDECLARACIONS,
+QtdCharsAntesTrunc: 15, QtdCharDepoisTrunc: 15,
+TipoSimb: -, Linhas: (9,).
+----------------------------------------------------------------
+
+Entrada: 6, Codigo: C02, Lexeme: EXEMPLO,
 QtdCharsAntesTrunc: 7, QtdCharDepoisTrunc: 7,
-TipoSimb: -, Linhas: (12,).
+TipoSimb: IN, Linhas: (12,).
 ----------------------------------------------------------------
 
-Entrada: 6, Codigo: C01, Lexeme: VAR1,
+Entrada: 7, Codigo: C01, Lexeme: VAR1,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (13, 19).
 ----------------------------------------------------------------
 
-Entrada: 7, Codigo: C01, Lexeme: VAR2,
+Entrada: 8, Codigo: C01, Lexeme: VAR2,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (14,).
 ----------------------------------------------------------------
 
-Entrada: 8, Codigo: C01, Lexeme: VAR3,
+Entrada: 9, Codigo: C01, Lexeme: VAR3,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (15,).
 ----------------------------------------------------------------
 
-Entrada: 9, Codigo: C01, Lexeme: VAR4,
+Entrada: 10, Codigo: C01, Lexeme: VAR4,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (16,).
 ----------------------------------------------------------------
 
-Entrada: 10, Codigo: C01, Lexeme: VAR5,
+Entrada: 11, Codigo: C01, Lexeme: VAR5,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (17,).
 ----------------------------------------------------------------
 
-Entrada: 11, Codigo: C01, Lexeme: E,
+Entrada: 12, Codigo: C01, Lexeme: E,
 QtdCharsAntesTrunc: 1, QtdCharDepoisTrunc: 1,
 TipoSimb: -, Linhas: (17,).
 ----------------------------------------------------------------
 
-Entrada: 12, Codigo: C01, Lexeme: VAR6,
+Entrada: 13, Codigo: C01, Lexeme: VAR6,
 QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
 TipoSimb: -, Linhas: (18,).
 ----------------------------------------------------------------
-Total de identificadores distintos : 12
-Total de ocorrencias registradas   : 13
-Palavras reservadas da linguagem   : 36
+Total de identificadores distintos : 13
+Total de ocorrencias registradas   : 14
+Palavras reservadas da linguagem   : 48
 ----------------------------------------------------------------

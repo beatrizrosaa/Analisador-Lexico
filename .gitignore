@@ -94,3 +94,5 @@ Pipfile.lock
 # Temporary files
 *.tmp
 *.temp
+testes_manuais_pdf
+testes_regras_negocio
