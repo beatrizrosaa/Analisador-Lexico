@@ -1,0 +1,920 @@
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste
+/* ---------------------------------------------------
+   Bloco de Estresse - BobEnzo2026-1
+   Gatilho para forcar o recarregamento do Double-Buffer
+   --------------------------------------------------- */
+
+var_contador := 0
+limite_maximo := 9999.99
+texto_teste := "Teste de Carga"
+caractere_sinal := 'X'
+
+while ( var_contador < 1000 ) {
+    if ( var_contador == 500 ) {
+        print "Metade do caminho"
+    } else {
+        var_contador := var_contador + 1
+    }
+}
+
+flag_status := true
+taxa_crescimento := 1.5 % 2
+valor_final := taxa_crescimento * limite_maximo
+
+// Fim da iteracao de teste

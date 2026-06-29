@@ -1,24 +1,79 @@
-----------------------------------------------------------------------
-  Tabela de Simbolos — BobEnzo2026-1            EQ04
-  Arquivo: bobenzo.261
-----------------------------------------------------------------------
-     #  Lexema                Classe    Linha  AntTrunc  DepTrunc
-----------------------------------------------------------------------
-     1  TESTE                 C01           3         5         5
-     2  VALOR1                C01           6         6         6
-     3  VALOR2                C01           7         6         6
-     4  ATIVO                 C01           8         5         5
-     5  EXEMPLO               C01          12         7         7
-     6  VAR1                  C01          13         4         4
-     7  VAR1                  C01          19         4         4
-     8  VAR2                  C01          14         4         4
-     9  VAR3                  C01          15         4         4
-    10  VAR4                  C01          16         4         4
-    11  VAR5                  C01          17         4         4
-    12  E                     C01          17         1         1
-    13  VAR6                  C01          18         4         4
-----------------------------------------------------------------------
-  Total de identificadores distintos : 12
-  Total de ocorrencias registradas   : 13
-  Palavras reservadas da linguagem   : 36
-----------------------------------------------------------------------
+Codigo da Equipe: EQ04
+
+Componentes:
+Atila Bezerra Almeida; 0atila.brz0@gmail.com; +55 71 99103-2377
+Beatriz Rosa de Almeida; beatriz.almeida@aln.senaicimatec.edu.br; 55 71 98898-8992
+Guilherme Gradin Costa; guilherme.c@aln.senaicimatec.edu.br; +55 71 99104-6059
+Uriel Henrique Ribeiro Oliveira; uriel.oliveira@ba.estudante.senai.br; +55 71 99184-1382
+
+RELATORIO DA TABELA DE SIMBOLOS.
+Texto fonte analisado: bobenzo.261
+
+Entrada: 1, Codigo: C03, Lexeme: TESTE,
+QtdCharsAntesTrunc: 5, QtdCharDepoisTrunc: 5,
+TipoSimb: -, Linhas: (3,).
+----------------------------------------------------------------
+
+Entrada: 2, Codigo: C01, Lexeme: VALOR1,
+QtdCharsAntesTrunc: 6, QtdCharDepoisTrunc: 6,
+TipoSimb: IN, Linhas: (6,).
+----------------------------------------------------------------
+
+Entrada: 3, Codigo: C01, Lexeme: VALOR2,
+QtdCharsAntesTrunc: 6, QtdCharDepoisTrunc: 6,
+TipoSimb: FP, Linhas: (7,).
+----------------------------------------------------------------
+
+Entrada: 4, Codigo: C01, Lexeme: ATIVO,
+QtdCharsAntesTrunc: 5, QtdCharDepoisTrunc: 5,
+TipoSimb: BL, Linhas: (8,).
+----------------------------------------------------------------
+
+Entrada: 5, Codigo: C01, Lexeme: ENDDECLARACIONS,
+QtdCharsAntesTrunc: 15, QtdCharDepoisTrunc: 15,
+TipoSimb: -, Linhas: (9,).
+----------------------------------------------------------------
+
+Entrada: 6, Codigo: C02, Lexeme: EXEMPLO,
+QtdCharsAntesTrunc: 7, QtdCharDepoisTrunc: 7,
+TipoSimb: IN, Linhas: (12,).
+----------------------------------------------------------------
+
+Entrada: 7, Codigo: C01, Lexeme: VAR1,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (13, 19).
+----------------------------------------------------------------
+
+Entrada: 8, Codigo: C01, Lexeme: VAR2,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (14,).
+----------------------------------------------------------------
+
+Entrada: 9, Codigo: C01, Lexeme: VAR3,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (15,).
+----------------------------------------------------------------
+
+Entrada: 10, Codigo: C01, Lexeme: VAR4,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (16,).
+----------------------------------------------------------------
+
+Entrada: 11, Codigo: C01, Lexeme: VAR5,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (17,).
+----------------------------------------------------------------
+
+Entrada: 12, Codigo: C01, Lexeme: E,
+QtdCharsAntesTrunc: 1, QtdCharDepoisTrunc: 1,
+TipoSimb: -, Linhas: (17,).
+----------------------------------------------------------------
+
+Entrada: 13, Codigo: C01, Lexeme: VAR6,
+QtdCharsAntesTrunc: 4, QtdCharDepoisTrunc: 4,
+TipoSimb: -, Linhas: (18,).
+----------------------------------------------------------------
+Total de identificadores distintos : 13
+Total de ocorrencias registradas   : 14
+Palavras reservadas da linguagem   : 48
+----------------------------------------------------------------
