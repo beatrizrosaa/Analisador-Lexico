@@ -1,14 +1,7 @@
-"""
-symtable.py - Tabela de Simbolos para o compilador BobEnzo
-BobEnzo2026-1 | EQ04
-
-Armazena uma unica entrada para cada identificador (C01), mantendo a ordem
-de primeira aparicao e as cinco primeiras linhas onde o simbolo apareceu.
-"""
-
+"""Tabela de símbolos usada pelo analisador BobEnzo."""
 
 class SymbolEntry:
-    """Representa uma entrada unica da tabela de simbolos."""
+    """Guarda os dados de um identificador."""
 
     MAX_LINES = 5
 
@@ -22,6 +15,7 @@ class SymbolEntry:
         len_after: int,
         symbol_type: str = "-",
     ):
+        """Cria uma entrada da tabela de símbolos."""
         self.index = index
         self.lexeme = lexeme
         self.atom_code = atom_code
@@ -33,22 +27,16 @@ class SymbolEntry:
         self.add_occurrence(line)
 
     def add_occurrence(self, line: int):
+        """Registra uma ocorrência e guarda até cinco linhas."""
         self.occurrences += 1
         if len(self.lines) < self.MAX_LINES:
             self.lines.append(line)
 
-
 class SymbolTable:
-    """
-    Tabela de Simbolos do Static Checker BobEnzo.
-
-    Estrutura interna:
-      _table   : dict[lexema -> SymbolEntry] - uma entrada por identificador
-      _order   : list[lexema]                - ordem de primeira aparicao
-      _indices : dict[lexema -> int]         - indice unico 1-based
-    """
+    """Mantém identificadores únicos em ordem de inserção."""
 
     def __init__(self):
+        """Inicializa as estruturas internas da tabela."""
         self._table = {}
         self._order = []
         self._indices = {}
@@ -63,12 +51,7 @@ class SymbolTable:
         len_after: int,
         symbol_type: str = "-",
     ) -> int:
-        """
-        Registra a ocorrencia de um identificador e retorna seu indice unico.
-
-        Se o lexema for inedito, cria uma nova entrada. Caso contrario, apenas
-        atualiza o total de ocorrencias e a lista das cinco primeiras linhas.
-        """
+        """Registra um identificador e retorna seu índice."""
         lex = lexeme.upper()
         self._total_occurrences += 1
 
@@ -91,7 +74,7 @@ class SymbolTable:
         return self._indices[lex]
 
     def set_symbol_type(self, lexeme: str, symbol_type: str):
-        """Atualiza o tipo de um simbolo quando a etapa sintatica definir isso."""
+        """Atualiza o tipo associado a um símbolo."""
         if len(symbol_type) != 2:
             raise ValueError("Tipo de simbolo deve usar sigla de dois caracteres.")
 
@@ -102,12 +85,12 @@ class SymbolTable:
         self._table[lex].symbol_type = symbol_type.upper()
 
     def symbols(self):
-        """Itera entradas na ordem de insercao."""
+        """Itera os símbolos na ordem de inserção."""
         for lex in self._order:
             yield self._table[lex]
 
     def generate_tab(self, source_filename: str) -> str:
-        """Gera o relatorio .TAB com uma entrada unica por identificador."""
+        """Monta o conteúdo textual do relatório .TAB."""
         sep = "-" * 64
         lines = [
             "Codigo da Equipe: EQ04",

@@ -1,22 +1,11 @@
-"""
-main.py — Controlador principal do Static Checker BobEnzo
-BobEnzo2026-1 | EQ04
-
-Uso:
-    python main.py <NomeDoArquivo>
-    python main.py <NomeDoArquivo>.261
-
-O programa lê o arquivo <NomeDoArquivo>.261, executa o analisador léxico
-e grava os relatórios <NomeDoArquivo>.LEX e <NomeDoArquivo>.TAB no mesmo
-diretório.
-"""
+"""Executa o analisador léxico BobEnzo e gera os relatórios .LEX e .TAB."""
 
 import sys
 import os
 from lexer import Lexer
 
-
 def main():
+    """Valida o arquivo de entrada, executa o lexer e grava os relatórios."""
 
     if len(sys.argv) < 2:
         print("Erro: forneça o nome do arquivo fonte como parâmetro.")

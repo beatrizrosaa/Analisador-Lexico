@@ -1,23 +1,10 @@
-"""
-lexer.py — Analisador Léxico para a linguagem BobEnzo
-BobEnzo2026-1 | EQ04
-
-Organização em camadas:
-  Camada 1: InputBuffer  – leitura com buffer duplo e rastreamento linha/coluna
-  Camada 2: _skip()      – filtro de 1º nível (espaços, tabulações, \r, \n, comentários //)
-  Camada 3: next_token() – autômato de formação de lexemas
-  Camada 4: Token        – emissão do átomo reconhecido
-"""
+"""Analisador léxico da linguagem BobEnzo."""
 
 from symtable import SymbolTable
 
-
-
-
-
-
 class Token:
-    """Encapsula os atributos de cada átomo reconhecido pelo analisador."""
+    """Representa um átomo reconhecido pelo lexer."""
+
     def __init__(
         self,
         classe: str,
@@ -26,6 +13,7 @@ class Token:
         coluna: int,
         indice_tab: int | None = None,
     ):
+        """Inicializa os dados básicos do token."""
         self.classe     = classe
         self.lexema     = lexema
         self.linha      = linha
@@ -33,129 +21,20 @@ class Token:
         self.indice_tab = indice_tab
 
     def __repr__(self):
+        """Retorna uma representação útil para depuração."""
         return (
             f"Token({self.classe!r}, {self.lexema!r}, "
             f"l={self.linha}, c={self.coluna}, tab={self.indice_tab})"
         )
 
-
-
-
-
-
-class _StringInputBuffer:
-    """
-    Buffer de entrada de dupla metade (sentinel double-buffer).
-
-    O texto fonte é dividido em blocos de HALF_SIZE caracteres.
-    Um sentinela (EOF_SENTINEL) sinaliza o fim de cada bloco sem comparação
-    adicional no laço principal, reduzindo o overhead de verificação de limite.
-
-    Benefícios em relação ao acesso direto à string:
-      - Peek e retrocesso (unget) de 1 símbolo eficientes para lookahead.
-      - Rastreamento de linha e coluna encapsulado.
-      - Desacopla o autômato léxico da fonte de entrada.
-
-    Interface pública:
-      peek()    → próximo caractere sem consumir
-      advance() → consome e retorna o próximo caractere; atualiza linha/coluna
-      unget(ch) → devolve o último caractere lido (lookahead de 1)
-      eof       → True quando o texto fonte foi completamente consumido
-      linha     → linha atual (1-based)
-      coluna    → coluna atual dentro da linha (1-based)
-    """
-
-    HALF_SIZE    = 4096
-    EOF_SENTINEL = "\x00"
-
-    def __init__(self, texto: str):
-        self._fonte  = texto
-        self._pos    = 0
-        self._length = len(texto)
-
-
-        self.linha            = 1
-        self._inicio_linha    = 0
-
-
-        self._unget_char  = None
-        self._unget_linha = 1
-        self._unget_init  = 0
-
-
-    @property
-    def coluna(self) -> int:
-        """Coluna 1-based do próximo caractere a ser lido."""
-        if self._unget_char is not None:
-
-            return self._unget_pos - self._unget_init + 1
-        return self._pos - self._inicio_linha + 1
-
-    @property
-    def eof(self) -> bool:
-        return self._unget_char is None and self._pos >= self._length
-
-
-    def peek(self) -> str:
-        """Retorna o próximo caractere sem avançar o ponteiro."""
-        if self._unget_char is not None:
-            return self._unget_char
-        if self._pos >= self._length:
-            return self.EOF_SENTINEL
-        return self._fonte[self._pos]
-
-    def advance(self) -> str:
-        """Consome e retorna o próximo caractere; atualiza linha/coluna."""
-        if self._unget_char is not None:
-            ch = self._unget_char
-            self._unget_char  = None
-            self.linha        = self._unget_linha
-            self._inicio_linha = self._unget_init
-            return ch
-
-        if self._pos >= self._length:
-            return self.EOF_SENTINEL
-
-        ch = self._fonte[self._pos]
-        self._pos += 1
-
-        if ch == "\n":
-            self.linha        += 1
-            self._inicio_linha = self._pos
-
-        return ch
-
-    def unget(self, ch: str):
-        """
-        Devolve um caractere ao buffer (lookahead de 1 nível).
-        Salva o estado de linha/coluna anterior para restauração correta.
-        """
-        if self._unget_char is not None:
-            raise RuntimeError("InputBuffer: tentativa de unget duplo.")
-        self._unget_char  = ch
-        self._unget_linha = self.linha
-        self._unget_init  = self._inicio_linha
-
-        self._unget_pos   = self._pos - 1
-
-
-
-
-
-
 class InputBuffer:
-    """
-    Buffer de entrada de dupla metade com sentinela.
-
-    Mantem o arquivo aberto e le apenas HALF_SIZE - 1 caracteres por vez,
-    alternando entre as duas metades do array interno conforme a varredura
-    alcanca o sentinela logico de cada metade.
-    """
+    """Lê o arquivo por double buffer e mantém linha/coluna."""
 
     HALF_SIZE    = 4096
     EOF_SENTINEL = "\x00"
 
     def __init__(self, caminho_arquivo: str):
+        """Abre o arquivo e carrega a primeira metade do buffer."""
         self._arquivo = open(caminho_arquivo, "r", encoding="utf-8")
         self._buffer  = [self.EOF_SENTINEL] * (self.HALF_SIZE * 2)
         self._pos     = 0
@@ -172,9 +51,11 @@ class InputBuffer:
 
     @property
     def eof(self) -> bool:
+        """Indica se o próximo caractere é o sentinela de EOF."""
         return self.peek() == self.EOF_SENTINEL
 
     def _load_half(self, start_index: int, end_index: int):
+        """Carrega do disco uma metade do buffer."""
         chunk = self._arquivo.read(self.HALF_SIZE - 1)
         metade = "PRIMEIRA" if start_index == 0 else "SEGUNDA"
         print(
@@ -193,7 +74,7 @@ class InputBuffer:
             self._buffer[end_index - 1] = self.EOF_SENTINEL
 
     def peek(self) -> str:
-        """Retorna o proximo caractere sem avancar o ponteiro."""
+        """Retorna o próximo caractere sem avançar."""
         if self._unget_char is not None:
             return self._unget_char
 
@@ -211,7 +92,7 @@ class InputBuffer:
         return ch
 
     def advance(self) -> str:
-        """Consome e retorna o proximo caractere; atualiza linha/coluna."""
+        """Consome um caractere e atualiza linha/coluna."""
         if self._unget_char is not None:
             ch = self._unget_char
             self._unget_char = None
@@ -240,26 +121,18 @@ class InputBuffer:
         self.coluna = self._coluna_anterior
 
     def close(self):
+        """Fecha o arquivo aberto pelo buffer."""
         if not self._fechado:
             self._arquivo.close()
             self._fechado = True
 
-
 class Lexer:
-    """
-    Analisador Léxico para BobEnzo.
-
-    Camadas de processamento:
-      1. InputBuffer   – leitura eficiente com buffer duplo e sentinela
-      2. _skip()       – filtro de 1º nível: descarta espaços, tabulações,
-                         retornos de carro, quebras de linha e comentários //
-      3. next_token()  – autômato de 9 ramos para reconhecimento de lexemas
-      4. Token         – emissão do átomo com classe, lexema, linha e coluna
-    """
+    """Reconhece tokens BobEnzo e registra erros léxicos."""
 
     MAX_ID_LEN = 30
 
     def __init__(self):
+        """Inicializa tabela de símbolos, reservadas e estado da análise."""
         self.symtable = SymbolTable()
 
 
@@ -333,7 +206,7 @@ class Lexer:
 
 
     def check_reserved(self, lexeme: str) -> str | None:
-        """Retorna o código do átomo se o lexeme for reservado, senão None."""
+        """Retorna o código de átomo reservado, quando existir."""
         return self.reserved_words.get(lexeme.upper(), None)
 
     def _truncate_atom(
@@ -344,7 +217,7 @@ class Lexer:
         closing_delimiter: str | None = None,
         ensure_numeric: bool = False,
     ) -> str:
-        """Aplica o limite universal de 30 caracteres validos por atomo."""
+        """Trunca átomos longos e registra o aviso correspondente."""
         if len(lexeme) <= self.MAX_ID_LEN:
             return lexeme
 
@@ -361,24 +234,8 @@ class Lexer:
         )
         return truncated
 
-
-
-
     def _skip(self):
-        """
-        Filtro de 1º nível (descarte silencioso).
-
-        Consome do InputBuffer todos os caracteres não-significativos:
-          - Espaço (0x20) e tabulação (\t)  → descartados
-          - Retorno de carro (\r)            → descartado
-          - Quebra de linha (\n)             → descartada (InputBuffer
-                                               atualiza self._buf.linha)
-          - Comentário de linha // … \n      → trecho inteiro descartado
-          - Comentário de bloco /* … */      → trecho inteiro descartado
-
-        Ao retornar, o próximo peek() do buffer é sempre um caractere
-        significativo ou EOF_SENTINEL.
-        """
+        """Descarta espaços, quebras de linha e comentários."""
         buf = self._buf
         while True:
             ch = buf.peek()
@@ -416,23 +273,8 @@ class Lexer:
 
             break
 
-
-
-
     def next_token(self) -> Token:
-        """
-        Reconhece e retorna o próximo Token.
-
-        Ramos do autômato:
-          0. EOF
-          1. Identificadores e palavras reservadas          (S_ALFA  → C01 ou Axx)
-          2. Literais numéricos — inteiros e reais          (S_INT / S_REAL → C02)
-          3. Literais string entre aspas duplas             (S_STR   → C03)
-          4. Literais char entre aspas simples              (S_CHAR  → C04)
-          5. Operadores compostos de 2 caracteres           (longest-match → Bxx)
-          6. Símbolos individuais de 1 caractere            (→ Bxx)
-          7. Regra de correção de erros (caractere inválido descartado)
-        """
+        """Reconhece e retorna o próximo token da entrada."""
         buf = self._buf
 
 
@@ -602,11 +444,8 @@ class Lexer:
         )
         return self.next_token()
 
-
-
-
     def tokenize(self, caminho_arquivo: str):
-        """Varre o código fonte do início ao fim, preenchendo self.tokens."""
+        """Varre o arquivo fonte e preenche tokens e erros."""
         self.tokens   = []
         self.errors   = []
         self._buf     = InputBuffer(caminho_arquivo)
@@ -619,10 +458,8 @@ class Lexer:
         finally:
             self._buf.close()
 
-
-
-
     def generate_lex(self, source_filename: str) -> str:
+        """Monta o conteúdo textual do relatório .LEX."""
         sep = "-" * 64
         lines = [
             "Codigo da Equipe: EQ04",
